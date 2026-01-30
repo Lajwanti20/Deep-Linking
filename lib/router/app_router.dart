@@ -1,6 +1,7 @@
 import 'package:deep_linking/screen/product_detail_page.dart';
+import 'package:deep_linking/screen/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
-import '../main.dart';
+import '../screen/home_screen.dart';
 final GoRouter router = GoRouter(
   initialLocation: '/',
   routes: [
@@ -8,10 +9,10 @@ final GoRouter router = GoRouter(
       path: '/',
       builder: (_, __) => const HomePage(),
     ),
-    // GoRoute(
-    //   path: '/welcome',
-    //   builder: (_, __) => const WelcomePage(),
-    // ),
+    GoRoute(
+      path: '/welcome',
+      builder: (_, __) => const WelcomeScreen(),
+    ),
     GoRoute(
       path: '/product/:id',
       builder: (_, state) {
@@ -19,12 +20,5 @@ final GoRouter router = GoRouter(
         return ProductDetailsPage(productId: id);
       },
     ),
-    // GoRoute(
-    //   path: '/promo/:code',
-    //   builder: (_, state) {
-    //     final code = state.pathParameters['code']!;
-    //     return PromoPage(code: code);
-    //   },
-    // ),
   ],
 );
